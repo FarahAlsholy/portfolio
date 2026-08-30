@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farah Alsholy | Game Developer</title>
+
+    <style>
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(133, 43, 255, 0.16), transparent 28%),
+                radial-gradient(circle at 10% 70%, rgba(91, 30, 180, 0.12), transparent 30%),
+                #08040f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background-image:
+                linear-gradient(rgba(185, 103, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(185, 103, 255, 0.15) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+            z-index: -1;
+        }
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 4, 15, 0.72);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(184, 98, 255, 0.15);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #c878ff;
+            text-shadow: 0 0 10px #a23cff, 0 0 25px #8b2cff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #a99bb8;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d39aff;
+            text-shadow: 0 0 12px #a43dff;
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 7% 80px;
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .eyebrow {
+            color: #c477ff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            text-shadow: 0 0 15px rgba(188, 90, 255, 0.6);
+        }
+
+        h1 {
+            font-size: clamp(55px, 8vw, 100px);
+            line-height: 0.88;
+            letter-spacing: -5px;
+        }
+
+        h1 span {
+            color: #c477ff;
+            text-shadow: 0 0 10px #c477ff, 0 0 30px #8d35ff, 0 0 70px rgba(139, 53, 255, 0.55);
+        }
+
+        .hero-description {
+            max-width: 580px;
+            margin-top: 30px;
+            color: #a99bad;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #963fff;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .button.primary {
+            background: #812cff;
+            box-shadow: 0 0 25px rgba(129, 44, 255, 0.4);
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(184, 88, 255, 0.5);
+        }
+
+        /* =====================================================
+           HERO NEON VISUAL
+        ===================================================== */
+        .hero-visual {
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .neon-orb {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(210, 130, 255, 0.28), rgba(130, 40, 255, 0.08) 45%, transparent 70%);
+            border: 1px solid rgba(205, 120, 255, 0.55);
+            box-shadow: 0 0 25px rgba(180, 70, 255, 0.5), 0 0 70px rgba(130, 40, 255, 0.35), inset 0 0 40px rgba(190, 90, 255, 0.2);
+            animation: orbPulse 4s ease-in-out infinite;
+        }
+
+        .neon-orb::before {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 1px solid rgba(225, 175, 255, 0.5);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(202, 117, 255, 0.35);
+            animation: innerPulse 3s ease-in-out infinite;
+        }
+
+        .neon-orb::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e3b8ff;
+            top: 35%;
+            left: 38%;
+            box-shadow: 0 0 10px #d291ff, 0 0 25px #a83dff, 0 0 50px #8e2cff;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(190, 100, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .orbit-1 {
+            width: 310px;
+            height: 310px;
+            transform: rotate(25deg) scaleY(0.35);
+            animation: orbitRotate1 10s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 360px;
+            height: 360px;
+            transform: rotate(-35deg) scaleY(0.35);
+            animation: orbitRotate2 14s linear infinite;
+        }
+
+        .orbit-3 {
+            width: 270px;
+            height: 270px;
+            transform: rotate(65deg) scaleY(0.55);
+            border-color: rgba(211, 143, 255, 0.18);
+            animation: orbitRotate3 18s linear infinite reverse;
+        }
+
+        .particle {
+            position: absolute;
+            color: #c879ff;
+            text-shadow: 0 0 10px #a33cff, 0 0 25px #8d2cff;
+            animation: particleFloat 3s ease-in-out infinite;
+        }
+
+        .p1 { top: 75px; right: 120px; font-size: 14px; }
+        .p2 { bottom: 90px; left: 120px; font-size: 10px; }
+        .p3 { top: 145px; left: 75px; font-size: 12px; }
+        .p4 { bottom: 145px; right: 75px; font-size: 9px; }
+        .p5 { top: 105px; left: 190px; font-size: 8px; }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        @keyframes innerPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        @keyframes orbitRotate1 {
+            from { transform: rotate(0deg) scaleY(0.35); }
+            to { transform: rotate(360deg) scaleY(0.35); }
+        }
+
+        @keyframes orbitRotate2 {
+            from { transform: rotate(360deg) scaleY(0.35); }
+            to { transform: rotate(0deg) scaleY(0.35); }
+        }
+
+        @keyframes orbitRotate3 {
+            from { transform: rotate(0deg) scaleY(0.55); }
+            to { transform: rotate(360deg) scaleY(0.55); }
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+        section {
+            padding: 110px 7%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #bd70ff;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #91839d;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-bottom: 45px;
+        }
+
+        /* =====================================================
+           FEATURED PROJECT
+        ===================================================== */
+        .featured-project {
+            background: linear-gradient(145deg, rgba(28, 12, 45, 0.96), rgba(10, 5, 18, 0.96));
+            border: 1px solid #32174b;
+            border-radius: 18px;
+            padding: 35px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .featured-project:hover {
+            border-color: #913dff;
+            box-shadow: 0 20px 70px rgba(110, 30, 210, 0.18);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .project-tag {
+            color: #c77cff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .project-title {
+            font-size: 38px;
+            margin-top: 12px;
+            margin-bottom: 10px;
+        }
+
+        .project-subtitle {
+            color: #9b8da5;
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           IMAGE CAROUSEL BASE
+        ===================================================== */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2b163e;
+            background: #0d0714;
+            margin-bottom: 35px;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(13, 7, 20, 0.7);
+            border: 1px solid rgba(184, 98, 255, 0.35);
+            color: #ffffff;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: #812cff;
+            border-color: #c477ff;
+            box-shadow: 0 0 15px rgba(129, 44, 255, 0.6);
+        }
+
+        .carousel-btn.prev {
+            left: 18px;
+        }
+
+        .carousel-btn.next {
+            right: 18px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(184, 98, 255, 0.4);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .indicator.active {
+            background: #c878ff;
+            box-shadow: 0 0 10px #c878ff;
+            width: 26px;
+            border-radius: 12px;
+        }
+
+        /* =====================================================
+           27 LEVEL SPECIFIC SMALL CAROUSEL
+        ===================================================== */
+        #level27Carousel {
+            width: 100%;
+            max-width: 480px;
+            height: 270px;
+            margin: 25px auto 35px;
+            border-radius: 12px;
+            background: #080310;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        #level27Carousel .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        #level27Carousel .carousel-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+        }
+
+        #level27Carousel .carousel-btn.prev {
+            left: 10px;
+        }
+
+        #level27Carousel .carousel-btn.next {
+            right: 10px;
+        }
+
+        /* =====================================================
+           MEDIA & VIDEOS
+        ===================================================== */
+        .media-box {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2b163e;
+            background: #0d0714;
+            position: relative;
+        }
+
+        .video-box {
+            width: 100%;
+            background: #050208;
+            margin-bottom: 35px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            max-height: 500px;
+        }
+
+        /* =====================================================
+           PROJECT CONTENT
+        ===================================================== */
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+
+        .content-block h4 {
+            color: #d8b2ff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .content-block p {
+            color: #a99bad;
+            line-height: 1.8;
+        }
+
+        .content-block ul {
+            list-style: none;
+        }
+
+        .content-block li {
+            color: #aaa0b2;
+            line-height: 1.8;
+            margin-bottom: 7px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .content-block li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #a94cff;
+            font-size: 7px;
+            top: 5px;
+        }
+
+        /* =====================================================
+           SYSTEM CARDS
+        ===================================================== */
+        .systems {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .system-card {
+            padding: 25px;
+            background: rgba(16, 8, 25, 0.8);
+            border: 1px solid #28143a;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .system-card:hover {
+            border-color: #8436e9;
+            transform: translateY(-5px);
+        }
+
+        .system-card h5 {
+            color: #d6b0ff;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .system-card p {
+            color: #92869c;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* =====================================================
+           PROJECT GRID
+        ===================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, #180c26, #0d0614);
+            border: 1px solid #2a153c;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #8e3cff;
+            box-shadow: 0 15px 45px rgba(100, 25, 190, 0.18);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #11091b;
+        }
+
+        .project-card-content {
+            padding: 25px;
+        }
+
+        .project-card h3 {
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .project-card p {
+            color: #968a9f;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* =====================================================
+           27 LEVEL EXAMPLES
+        ===================================================== */
+        .level-examples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .level-card {
+            background: #10081a;
+            border: 1px solid #2b153e;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .level-card h4 {
+            color: #ca8aff;
+            margin-bottom: 8px;
+        }
+
+        .level-card p {
+            color: #92869b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .game-ref {
+         color: #e5b8ff;
+         font-weight: 600;
+         text-shadow: 0 0 8px rgba(229, 184, 255, 0.4);
+          }
+		  
+		  /* =====================================================
+   MINI PROJECT CARDS (SIDE-BY-SIDE THUMBNAIL)
+===================================================== */
+.projects-grid.mini-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.mini-project-card {
+    background: linear-gradient(145deg, #180c26, #0d0614);
+    border: 1px solid #2a153c;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.3s ease;
+}
+
+.mini-project-card:hover {
+    transform: translateY(-5px);
+    border-color: #8e3cff;
+    box-shadow: 0 12px 35px rgba(100, 25, 190, 0.2);
+}
+
+/* الصورة المربعة الصغيرة */
+.mini-thumb {
+    width: 125px;
+    height: 125px;
+    min-width: 125px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #361b52;
+    background: #11091b;
+}
+
+.mini-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s;
+}
+
+.mini-project-card:hover .mini-thumb img {
+    transform: scale(1.06);
+}
+
+/* محتوى النصوص والزر */
+.mini-content {
+    flex: 1;
+}
+
+.mini-content h3 {
+    font-size: 20px;
+    margin: 6px 0 8px;
+}
+
+.mini-content p {
+    color: #968a9f;
+    line-height: 1.5;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.mini-content .button {
+    padding: 9px 18px;
+    font-size: 12px;
+}
+
+/* التجاوب مع شاشات الجوال */
+@media(max-width: 850px) {
+    .projects-grid.mini-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .mini-project-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .mini-thumb {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+    }
+}
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+
+        .about-text {
+            color: #a99bad;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* =====================================================
+           SKILLS
+        ===================================================== */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 13px 18px;
+            background: #10081a;
+            border: 1px solid #2b163e;
+            border-radius: 7px;
+            color: #d3c1df;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: #9b42ff;
+            color: white;
+            box-shadow: 0 0 18px rgba(155, 66, 255, 0.2);
+        }
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+        .contact-box {
+            padding: 55px;
+            border: 1px solid #35184e;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(140, 45, 255, 0.15), transparent 35%),
+                #10081a;
+        }
+
+        .contact-box p {
+            color: #968a9f;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        footer {
+            padding: 45px 7%;
+            text-align: center;
+            border-top: 1px solid #21112e;
+            color: #70647a;
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+		.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #e2d9eb;
+    background: rgba(18, 8, 30, 0.7);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid #361b52;
+}
+
+.contact-item a {
+    color: #e2d9eb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-item a:hover {
+    color: #c477ff;
+    text-shadow: 0 0 10px rgba(196, 119, 255, 0.5);
+}
+
+.contact-icon {
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .contact-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+        @media(max-width: 850px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                height: 350px;
+            }
+
+            .neon-orb {
+                width: 170px;
+                height: 170px;
+            }
+
+            .orbit-1 {
+                width: 250px;
+                height: 250px;
+            }
+
+            .orbit-2 {
+                width: 290px;
+                height: 290px;
+            }
+
+            .orbit-3 {
+                width: 220px;
+                height: 220px;
+            }
+
+            .carousel-container {
+                height: 300px;
+            }
+
+            #level27Carousel {
+                max-width: 100%;
+                height: 220px;
+            }
+
+            .project-content,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .systems,
+            .level-examples {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 38px;
+            }
+
+            .featured-project {
+                padding: 22px;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+<nav>
+    <div class="logo">
+        FARAH<span>.</span>
+    </div>
+    <ul>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</nav>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+<header class="hero">
+    <div class="hero-container">
+        <div>
+            <div class="eyebrow">
+                Game Developer • Unity Developer
+            </div>
+            <h1>
+                Farah
+                <br>
+                <span>Alsholy</span>
+            </h1>
+            <p class="hero-description">
+                I create 2D and 3D games using Unity and C#, focusing on gameplay programming, puzzle systems, interactive mechanics and game development.
+            </p>
+            <div class="buttons">
+                <a href="#projects" class="button primary">VIEW MY GAMES</a>
+                <a href="#contact" class="button">CONTACT</a>
+            </div>
+        </div>
+
+        <!-- NEON VISUAL -->
+        <div class="hero-visual">
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="orbit orbit-3"></div>
+            <div class="neon-orb"></div>
+            <span class="particle p1">✦</span>
+            <span class="particle p2">◆</span>
+            <span class="particle p3">✦</span>
+            <span class="particle p4">◇</span>
+            <span class="particle p5">+</span>
+        </div>
+    </div>
+</header>
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+<section id="projects">
+    <div class="container">
+        <div class="section-label">MY WORK</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-description">
+            A selection of games I've developed through university projects, solo development, game jams and my graduation project.
+        </p>
+
+        <!-- BEHIND THE WALLS -->
+        <div class="featured-project">
+            <div class="project-header">
+                <div>
+                    <div class="project-tag">
+                        GRADUATION PROJECT • TEAM PROJECT • STEAM
+                    </div>
+                    <h3 class="project-title">Behind the Walls</h3>
+                    <p class="project-subtitle">3D Mystery / Puzzle Game</p>
+                </div>
+                <a href="https://store.steampowered.com/app/4845430/BEHIND_THE_WALLS/" target="_blank" rel="noopener noreferrer" class="button primary">
+                    PLAY ON STEAM
+                </a>
+            </div>
+
+            <!-- SLIDER (5 IMAGES) -->
+            <div class="carousel-container" id="btwCarousel">
+                <button class="carousel-btn prev" aria-label="Previous Image">&#10094;</button>
+                <button class="carousel-btn next" aria-label="Next Image">&#10095;</button>
+
+                <div class="carousel-slide active">
+                    <img src="images/behind-walls-1.jpg" alt="Behind the Walls screenshot 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/behind-walls-2.jpg" alt="Behind the Walls screenshot 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/behind-walls-3.jpg" alt="Behind the Walls screenshot 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/behind-walls-4.jpg" alt="Behind the Walls screenshot 4">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/behind-walls-5.jpg" alt="Behind the Walls screenshot 5">
+                </div>
+
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-index="0"></div>
+                    <div class="indicator" data-index="1"></div>
+                    <div class="indicator" data-index="2"></div>
+                    <div class="indicator" data-index="3"></div>
+                    <div class="indicator" data-index="4"></div>
+                </div>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="media-box video-box">
+                <video controls poster="images/behind-walls-3.jpg">
+                    <source src="videos/behind-walls.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="project-content">
+                <div class="content-block">
+                    <h4>About the Game</h4>
+                    <p>
+                        Behind the Walls is a 3D mystery and puzzle game developed as a graduation project. The project was later expanded and prepared for release on Steam.
+                    </p>
+                </div>
+                <div class="content-block">
+                    <h4>My Role</h4>
+                    <p>
+                        I worked as part of the development team, contributing to gameplay programming, puzzle ideas and several core gameplay systems.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SYSTEMS -->
+            <div class="systems">
+                <div class="system-card">
+                    <h5>🔦 Flashlight System</h5>
+                    <p>Implemented picking up, carrying, throwing, turning the flashlight on and off, and using its light during gameplay.</p>
+                </div>
+                <div class="system-card">
+                    <h5>👁 Hidden Letters</h5>
+                    <p>Created a mechanic where hidden letters become visible when the player points the flashlight at them.</p>
+                </div>
+                <div class="system-card">
+                    <h5>📄 Document Interaction</h5>
+                    <p>Implemented an interactive document system allowing the player to inspect and read notes during the game.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🧩 Image Puzzle</h5>
+                    <p>Developed a puzzle where players collect and arrange images to reveal a code.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🔢 Randomized Code</h5>
+                    <p>Implemented randomized puzzle codes so the solution changes whenever the player starts a new playthrough.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🧬 Hair Sample Puzzle</h5>
+                    <p>Developed a puzzle where the player collects a hair sample and takes it for analysis to reveal information.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🏆 Steam Achievements</h5>
+                    <p>Implemented achievements including a speed-based achievement.</p>
+                </div>
+                <div class="system-card">
+                    <h5>⏱ Timer & Speedrun</h5>
+                    <p>Implemented a game timer and a challenge requiring the player to finish the game in under two minutes.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🏅 Steam Leaderboard</h5>
+                    <p>Implemented the Steam leaderboard system connected to the speedrun challenge.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🌐 Localization</h5>
+                    <p>Implemented Arabic and English language support throughout the game.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🖥 UI</h5>
+                    <p>Created the in-game ESC / pause menu UI.</p>
+                </div>
+                <div class="system-card">
+                    <h5>🪜 Ladder System</h5>
+                    <p>Implemented interaction allowing the player to climb up and down ladders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     BETWEEN WORLDS
+===================================================== -->
+<section>
+    <div class="container">
+        <div class="section-label">GAME JAM</div>
+        <h2 class="section-title">Between Worlds</h2>
+        <p class="section-description">
+            A dream-themed game developed with a teammate during a 72-hour game jam.
+        </p>
+
+        <div class="featured-project">
+            <div class="project-header">
+                <div>
+                    <div class="project-tag">72-HOUR GAME JAM • THEME: DREAMS</div>
+                    <h3 class="project-title">Between Worlds</h3>
+                </div>
+                <a href="https://farah27.itch.io/between-worlds" target="_blank" class="button primary">
+                    PLAY ON ITCH.IO
+                </a>
+            </div>
+
+            <!-- VIDEO ONLY -->
+            <div class="media-box video-box">
+                <video controls>
+                    <source src="videos/between-worlds.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+            </div>
+
+            <div class="project-content">
+                <div class="content-block">
+                    <h4>About the Game</h4>
+                    <p>
+                        The player starts inside a small house. An interactive machine transforms the house, creating a dream-like experience. The player then finds a telescope, assembles its parts and searches for three numbers to access the required TV channel. After entering the TV, the player enters a strange world where the floor moves while they try to keep running.
+                    </p>
+                </div>
+                <div class="content-block">
+                    <h4>My Contributions</h4>
+                    <ul>
+                        <li>Developed the house transformation mechanic.</li>
+                        <li>Created a basic 4-slot inventory using keys 1–4.</li>
+                        <li>Implemented telescope part assembly.</li>
+                        <li>Implemented scene transitions.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     27 LEVEL
+===================================================== -->
+<section>
+    <div class="container">
+        <div class="section-label">SOLO PROJECT</div>
+        <h2 class="section-title">27 Level</h2>
+        <p class="section-description">
+            A 27-level 2D puzzle platformer created independently during university, inspired by unconventional puzzle games and unexpected solutions.
+        </p>
+
+        <div class="featured-project">
+            <div class="project-header">
+                <div>
+                    <div class="project-tag">SOLO PROJECT • 2D PUZZLE PLATFORMER</div>
+                    <h3 class="project-title">27 Level</h3>
+                </div>
+                <a href="https://farah27.itch.io/27-level" target="_blank" class="button primary">
+                    PLAY ON ITCH.IO
+                </a>
+            </div>
+
+            <!-- MAIN BIG VIDEO -->
+            <div class="media-box video-box">
+                <video controls>
+                    <source src="videos/27-level.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+            </div>
+
+            <!-- COMPACT CENTERED ENVIRONMENT CAROUSEL (3 IMAGES) -->
+            <div class="carousel-container" id="level27Carousel">
+                <button class="carousel-btn prev" aria-label="Previous Image">&#10094;</button>
+                <button class="carousel-btn next" aria-label="Next Image">&#10095;</button>
+
+                <div class="carousel-slide active">
+                    <img src="images/27-level-1.png" alt="Environment Screenshot 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/27-level-2.png" alt="Environment Screenshot 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/27-level-3.png" alt="Environment Screenshot 3">
+                </div>
+
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-index="0"></div>
+                    <div class="indicator" data-index="1"></div>
+                    <div class="indicator" data-index="2"></div>
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="content-block">
+                    <h4>About the Game</h4>
+                    <p>
+                      27 Level is a 2D game consisting of 27 levels where players are encouraged to think outside the box. The concept was inspired by unconventional games like <span class="game-ref">Level Devil</span> and the Steam game <span class="game-ref">89</span>, utilizing unexpected mechanics, hidden paths and solutions that challenge the player's assumptions.                </div>
+                <div class="content-block">
+                    <h4>My Work</h4>
+                    <ul>
+                        <li>Designed and developed the game independently.</li>
+                        <li>Created 27 individual levels.</li>
+                        <li>Designed unconventional puzzle solutions.</li>
+                        <li>Created hidden paths and unexpected interactions.</li>
+                        <li>Implemented the death counter.</li>
+                        <li>Implemented restarting from the beginning after death.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="level-examples">
+                <div class="level-card">
+                    <h4>The Door</h4>
+                    <p>A door that looks like the correct path can instead lead the player directly to death.</p>
+                </div>
+                <div class="level-card">
+                    <h4>The Spikes</h4>
+                    <p>Some spikes appear dangerous but are actually inactive, forcing the player to question what they see.</p>
+                </div>
+                <div class="level-card">
+                    <h4>Hidden Path</h4>
+                    <p>A hidden route can be discovered by players who experiment with the environment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     OTHER UNIVERSITY PROJECTS
+===================================================== -->
+<section>
+    <div class="container">
+        <div class="section-label">UNIVERSITY PROJECTS</div>
+        <h2 class="section-title">Other Projects</h2>
+        <p class="section-description">
+            Smaller projects created as part of university assignments and programming exercises.
+        </p>
+
+        <div class="projects-grid mini-layout">
+            <!-- FLAPPY BALL -->
+            <article class="mini-project-card">
+                <div class="mini-thumb">
+                    <img src="images/flappy-ball.png" alt="Flappy Ball">
+                </div>
+                <div class="mini-content">
+                    <div class="project-tag">UNIVERSITY PROJECT</div>
+                    <h3>Flappy Ball</h3>
+                    <p>
+                        A 2D game featuring screen boundaries, randomized rock prefabs, collectible coins, lives and scrolling background movement to create continuous motion.
+                    </p>
+                    <a href="https://farah27.itch.io/flappy-ball" target="_blank" class="button">PLAY GAME</a>
+                </div>
+            </article>
+
+            <!-- GUESS NUMBER -->
+            <article class="mini-project-card">
+                <div class="mini-thumb">
+                    <img src="images/guess-number.png" alt="Guess Number">
+                </div>
+                <div class="mini-content">
+                    <div class="project-tag">UNIVERSITY PROJECT</div>
+                    <h3>Guess Number</h3>
+                    <p>
+                        A number guessing game where the player chooses a number mentally and responds with Higher or Lower until the game discovers the secret number.
+                    </p>
+                    <a href="https://farah27.itch.io/guess-number" target="_blank" class="button">PLAY GAME</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+<section id="about">
+    <div class="container">
+        <div class="section-label">WHO I AM</div>
+        <div class="about-grid">
+            <div>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div>
+                <p class="about-text">
+                    I'm a Game Developer and Unity Developer with experience creating 2D and 3D games using Unity and C#.
+                    <br><br>
+                    My experience includes gameplay programming, puzzle systems, interactive mechanics, UI, localization and Steam integration.
+                    <br><br>
+                    I've worked on team projects, a 72-hour game jam, university projects and an independently developed 27-level puzzle game.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+<section id="skills">
+    <div class="container">
+        <div class="section-label">TOOLS & SKILLS</div>
+        <h2 class="section-title">Skills</h2>
+        <p class="section-description">
+            Technologies and creative tools I have experience with.
+        </p>
+
+        <div class="skills">
+            <div class="skill">Unity</div>
+            <div class="skill">C#</div>
+            <div class="skill">Maya</div>
+            <div class="skill">Adobe Premiere Pro</div>
+            <div class="skill">Adobe After Effects</div>
+            <div class="skill">Photopea</div>
+            <div class="skill">Gameplay Programming</div>
+            <div class="skill">Puzzle Systems</div>
+            <div class="skill">Game Design</div>
+            <div class="skill">UI</div>
+            <div class="skill">Steam Integration</div>
+            <div class="skill">2D & 3D Game Development</div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+<section id="contact">
+    <div class="container">
+        <div class="contact-box">
+            <div class="section-label">GET IN TOUCH</div>
+            <h2 class="section-title">Ready for the Next Challenge</h2>
+            <p>
+                Passionate about gameplay programming and bringing creative mechanics to life in Unity. I’m currently looking for full-time or contract opportunities where I can contribute to shipping great games.
+            </p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Amman, Jordan</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <a href="mailto:farahalsholy27@gmail.com">farahalsholy27@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <a href="tel:+962791447102">+962 791447102</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+    © 2026 Farah Alsholy
+    <br><br>
+    Game Developer • Unity Developer
+</footer>
+
+<!-- =====================================================
+     CAROUSEL SCRIPT
+===================================================== -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        function setupCarousel(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            if (!carousel) return;
+
+            const slides = carousel.querySelectorAll(".carousel-slide");
+            const indicators = carousel.querySelectorAll(".indicator");
+            const prevBtn = carousel.querySelector(".carousel-btn.prev");
+            const nextBtn = carousel.querySelector(".carousel-btn.next");
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                if (index >= slides.length) currentIndex = 0;
+                else if (index < 0) currentIndex = slides.length - 1;
+                else currentIndex = index;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === currentIndex);
+                });
+
+                indicators.forEach((indicator, i) => {
+                    indicator.classList.toggle("active", i === currentIndex);
+                });
+            }
+
+            if (prevBtn) prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+            if (nextBtn) nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+
+            indicators.forEach(indicator => {
+                indicator.addEventListener("click", () => {
+                    const targetIndex = parseInt(indicator.getAttribute("data-index"), 10);
+                    showSlide(targetIndex);
+                });
+            });
+        }
+
+        setupCarousel("btwCarousel");
+        setupCarousel("level27Carousel");
+    });
+</script>
+
+</body>
+</html>
