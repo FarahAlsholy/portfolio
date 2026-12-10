@@ -495,21 +495,13 @@
         }
 
         /* =====================================================
-           3D WORK CAROUSEL
+           3D MODELS CAROUSEL
         ===================================================== */
-        #3dWorkCarousel {
-            width: 100%;
-            max-width: 760px;
-            height: 430px;
-            margin: 25px auto 35px;
-            border-radius: 12px;
-            background: #080310;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        #modelsCarousel {
+            margin-bottom: 0;
         }
 
-        #3dWorkCarousel .carousel-slide img {
-            width: 100%;
-            height: 100%;
+        #modelsCarousel .carousel-slide img {
             object-fit: contain;
         }
 
@@ -989,7 +981,6 @@
     </div>
     <ul>
         <li><a href="#projects">PROJECTS</a></li>
-        <li><a href="#3d-work">3D WORK</a></li>
         <li><a href="#about">ABOUT</a></li>
         <li><a href="#skills">SKILLS</a></li>
         <li><a href="#contact">CONTACT</a></li>
@@ -1093,7 +1084,7 @@
             <!-- VIDEO -->
             <div class="media-box video-box">
                 <video controls poster="images/behind-walls-3.jpg">
-                    <source src="videos/behind-walls .mp4" type="video/mp4">
+                    <source src="videos/behind-walls.mp4" type="video/mp4">
                     Your browser does not support video.
                 </video>
             </div>
@@ -1168,18 +1159,24 @@
         </div>
 
         <!-- ROLL WITH IT -->
-        <div class="featured-project" style="margin-top: 35px;">
+        <div class="featured-project">
             <div class="project-header">
                 <div>
-                    <div class="project-tag">10-DAY GAME JAM • UNITY • C#</div>
+                    <div class="project-tag">
+                        SOLO PROJECT • UNITY GAME JAM • ~1 WEEK
+                    </div>
                     <h3 class="project-title">Roll With It</h3>
-                    <p class="project-subtitle">3D Puzzle Adventure Game</p>
+                    <p class="project-subtitle">Dice-Based Puzzle Game</p>
                 </div>
+                <a href="https://farah27.itch.io/roll-with-it" target="_blank" rel="noopener noreferrer" class="button primary">
+                    PLAY ON ITCH.IO
+                </a>
             </div>
 
+            <!-- VIDEO -->
             <div class="media-box video-box">
-                <video controls poster="images/roll-with-it-1.jpg">
-                    <source src="videos/roll-with-it.mp4" type="video/mp4">
+                <video controls>
+                    <source src="videos/rwi.mp4" type="video/mp4">
                     Your browser does not support video.
                 </video>
             </div>
@@ -1188,19 +1185,17 @@
                 <div class="content-block">
                     <h4>About the Game</h4>
                     <p>
-                        Roll With It is a 3D puzzle adventure game created during a 10-day game jam.
-                        The player is accompanied by a living dice that follows them and determines
-                        how certain puzzle challenges can be solved.
+                        Roll With It was developed in about one week for a Unity game jam, where the theme was <span class="game-ref">"Lucky Number"</span>. The player controls a main character accompanied by a secondary character: a die. The game features three challenges, and each one is solved by following the path determined by the die. At the start of every challenge the die is rolled, and the number it lands on changes the path the player must take.
                     </p>
                 </div>
                 <div class="content-block">
-                    <h4>My Contributions</h4>
+                    <h4>My Work</h4>
                     <ul>
-                        <li>Implemented third-person player movement and character animations.</li>
-                        <li>Created the companion dice follow and rolling mechanics.</li>
-                        <li>Developed puzzle challenges with six possible solutions based on the dice result.</li>
-                        <li>Implemented contextual interactions, object highlighting and pickup mechanics.</li>
-                        <li>Worked on interactive puzzle environments and gameplay audio.</li>
+                        <li>Developed the game solo during the jam.</li>
+                        <li>Built around the <span class="game-ref">"Lucky Number"</span> theme.</li>
+                        <li>Created a dice companion character.</li>
+                        <li>Designed 3 challenges, each solved through the die's path.</li>
+                        <li>Implemented a dice roll at the start of each challenge that changes the path.</li>
                     </ul>
                 </div>
             </div>
@@ -1225,9 +1220,6 @@
                     <div class="project-tag">72-HOUR GAME JAM • THEME: DREAMS</div>
                     <h3 class="project-title">Between Worlds</h3>
                 </div>
-                <a href="https://farah27.itch.io/between-worlds" target="_blank" class="button primary">
-                    PLAY ON ITCH.IO
-                </a>
             </div>
 
             <!-- VIDEO ONLY -->
@@ -1348,6 +1340,40 @@
 </section>
 
 <!-- =====================================================
+     3D MODELS
+===================================================== -->
+<section id="3d-models" class="section">
+    <div class="container">
+        <h2 class="section-title">3D Models</h2>
+
+        <div class="carousel-container" id="modelsCarousel">
+            <button class="carousel-btn prev" aria-label="Previous Image">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next Image">&#10095;</button>
+
+            <div class="carousel-slide active">
+                <img src="images/1.png" alt="3D Model 1">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/2.png" alt="3D Model 2">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/3.png" alt="3D Model 3">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/4.png" alt="3D Model 4">
+            </div>
+
+            <div class="carousel-indicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+                <div class="indicator" data-index="3"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
      OTHER UNIVERSITY PROJECTS
 ===================================================== -->
 <section>
@@ -1388,53 +1414,6 @@
                     <a href="https://farah27.itch.io/guess-number" target="_blank" class="button">PLAY GAME</a>
                 </div>
             </article>
-        </div>
-    </div>
-</section>
-
-
-<!-- =====================================================
-     3D MODELING & ENVIRONMENT WORK
-===================================================== -->
-<section id="3d-work">
-    <div class="container">
-        <div class="section-label">3D ART & MODELING</div>
-        <h2 class="section-title">3D Modeling & Environment Work</h2>
-        <p class="section-description">
-            A selection of 3D modeling and environment work created with Autodesk Maya,
-            including university modeling work and assets developed for game projects.
-        </p>
-
-        <div class="featured-project">
-            <div class="project-header">
-                <div>
-                    <div class="project-tag">AUTODESK MAYA • 3D MODELING • ENVIRONMENT DESIGN</div>
-                    <h3 class="project-title">3D Art Portfolio</h3>
-                    <p class="project-subtitle">Modeling, materials, texturing and scene presentation</p>
-                </div>
-            </div>
-
-            <!-- 3D WORK IMAGE CAROUSEL -->
-            <div class="carousel-container" id="3dWorkCarousel">
-                <button class="carousel-btn prev" aria-label="Previous Image">&#10094;</button>
-                <button class="carousel-btn next" aria-label="Next Image">&#10095;</button>
-
-                <div class="carousel-slide active">
-                    <img src="images/3d-candy-shop-1.jpg" alt="3D candy shop model created in Maya">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/3d-environment-1.jpg" alt="3D game environment created in Maya">
-                </div>
-                <div class="carousel-slide">
-                    <img src="images/3d-model-3.jpg" alt="Additional 3D modeling work created in Maya">
-                </div>
-
-                <div class="carousel-indicators">
-                    <div class="indicator active" data-index="0"></div>
-                    <div class="indicator" data-index="1"></div>
-                    <div class="indicator" data-index="2"></div>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -1571,7 +1550,7 @@
 
         setupCarousel("btwCarousel");
         setupCarousel("level27Carousel");
-        setupCarousel("3dWorkCarousel");
+        setupCarousel("modelsCarousel");
     });
 </script>
 
